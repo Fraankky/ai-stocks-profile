@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ stocks.emiten_code }} - Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-6">
+
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-8">
+        <div class="border-b pb-4 mb-6">
+            <div class="flex items-center gap-3 mb-1">
+                <h1 class="text-3xl font-bold text-gray-900">{{ stocks.emiten_code }}</h1>
+                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded">
+                    {{ stocks.market_cap_category }}
+                </span>
+            </div>
+            <p class="text-gray-600">{{ stocks.company_name }}</p>
+            <p class="text-sm text-gray-500 mt-1">{{ stocks.sector }} | {{ stocks.sub_sector }}</p>
+        </div>
+        <div class="mb-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-2">Owner Company</h2>
+            <p class="text-gray-600 leading-relaxed">{{ stocks.pemilik }}</p>
+        </div>
+    
+        <div class="mb-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-2">Profile Company</h2>
+            <p class="text-gray-600 leading-relaxed">{{ stocks.main_business }}</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div>
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">Strengths</h2>
+                <ul class="list-disc list-inside space-y-1 text-gray-600 text-sm">
+                    {% for item in stocks.key_strengths %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div>
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">Recent developments</h2>
+                <ul class="list-disc list-inside space-y-1 text-gray-600 text-sm">
+                    {% for item in stocks.recent_developments %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+            <h2 class="font-semibold text-blue-900 mb-1">Summary Insight</h2>
+            <p class="text-blue-800 text-sm italic">"{{ stocks.investment_insight }}"</p>
+        </div>
+
+        <div class="mt-6 text-center">
+            <a href="/stocks" class="text-blue-600 hover:text-blue-800 text-sm">
+                <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Kembali</button>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
